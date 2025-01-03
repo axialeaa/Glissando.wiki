@@ -1,18 +1,23 @@
-Since [1.1.0](releases/1.1.0), **Glissando** entirely removes the `instrument` block state property from the note block and replaces it with an extensive data-driven system. This article assumes you have a basic knowledge of datapack schemas and that you already have a pack.mcmeta file.
+Since [1.1.0](releases/1.1.0), **Glissando** entirely removes the `instrument` block state property from the note block and replaces it with an extensive data-driven system. This article assumes you have a basic knowledge of datapack schemas and that you already have both a resource pack and data pack project.
 
 For this example, we will be working within the file structure shown below. You don't have to make all the files yet; I'll guide you through that as we go.
 
 > ```
-> .
+> 📂 <resource_pack>/
 > ├── 📄 pack.mcmeta
-> ├── 📂 assets/
-> │   └── 📂 foo/
-> │       ├── 📂 lang/
-> │       │   └── 📄 en_us.json
-> │       ├── 📂 sounds/
-> │       │   └── 📂 note/
-> │       │       └── 📄 example.ogg
-> │       └── 📄 sounds.json
+> └── 📂 assets/
+>     └── 📂 foo/
+>         ├── 📂 lang/
+>         │   └── 📄 en_us.json
+>         ├── 📂 sounds/
+>         │   └── 📂 note/
+>         │       └── 📄 example.ogg
+>         └── 📄 sounds.json
+> ```
+
+> ```
+> 📂 <data_pack>/
+> ├── 📄 pack.mcmeta
 > └── 📂 data/
 >     └── 📂 foo/
 >         ├── 📂 tags/
@@ -26,11 +31,13 @@ For this example, we will be working within the file structure shown below. You 
 
 Note the seemingly extra `glissando/` directory step there. This is part of [Fabric API][fapi]'s dynamic registry system, and ensures compatibility with other mods that may add a registry with the same name.
 
+Let's get started with the resource pack part of the tutorial!
+
 ## 🔉 Adding the sound
 Before anything else, we should make sure we have a sound file in the `.ogg` file format that the instrument can point to:
 
 > ```
-> .
+> 📂 <resource_pack>/
 > └── 📂 assets/
 >     └── 📂 foo/
 >         └── 📂 sounds/
@@ -43,7 +50,7 @@ Remember that note blocks are tuned to F♯ so your sound should be too! Also, p
 Sounds don't register themselves by default. We need to add them to the `sounds.json` file, specifying an identifier and subtitle translation:
 
 > ```
-> .
+> 📂 <resource_pack>/
 > └── 📂 assets/
 >     └── 📂 foo/
 >         └── 📄 sounds.json
@@ -66,7 +73,7 @@ Now we should have a sound file in the `.ogg` file format and a `sounds.json` fi
 We need to make sure the name of the instrument appears correctly inside the note block screen. To do this, add another `.json` file under the `lang/` directory. I will add one for American English:
 
 > ```
-> .
+> 📂 <resource_pack>/
 > └── 📂 assets/
 >     └── 📂 foo/
 >         └── 📂 lang/
@@ -82,10 +89,10 @@ We need to make sure the name of the instrument appears correctly inside the not
 For the translation tag, it is my recommendation to use the `"<namespace>.note_block_instrument.<name>"` format. This reduces the chance of conflicts, upholds convention and makes it clean to an end user, but it can ultimately be whatever you want. You just need to be able to recall it later when we register our instrument.
 
 ## 🏷️ Adding the block tag
-We can move over to the `data/` directory now, because we need to specify the blocks the note block should depend on in order to adopt the instrument's properties. In this example, we will use copper blocks.
+We can move over to the data pack side directory now, because we need to specify the blocks the note block should depend on in order to adopt the instrument's properties. In this example, we will use copper blocks.
 
 > ```
-> .
+> 📂 <data_pack>/
 > └── 📂 data/
 >     └── 📂 foo/
 >         └── 📂 tags/
@@ -106,7 +113,7 @@ We can move over to the `data/` directory now, because we need to specify the bl
 We're ready to add the note block instrument! You can write this however you want as long as the codec below is validated.
 
 > ```
-> .
+> 📂 <data_pack>/
 > └── 📂 data/
 >     └── 📂 foo/
 >         └── 📂 glissando/
@@ -143,7 +150,7 @@ Mob head-style instruments work a little differently to normal instruments in th
 Both of these specifications are individually appointable for any note block instrument you make. Note block instrument identifiers added to the `top` tag will be considered "top" instruments, while note block instrument identifiers added to the tag `untunable` will be unable to change pitches.
 
 > ```
-> .
+> 📂 <data_pack>/
 > └── 📂 data/
 >     └── 📂 minecraft/
 >         └── 📂 tags/
@@ -161,5 +168,11 @@ Both of these specifications are individually appointable for any note block ins
   ]
 }
 ```
+***
+
+## 🎉 It works!
+Give yourself a pat on the back. You deserve it!
+
+![It works!](https://github.com/user-attachments/assets/fd608134-f4d0-4d7a-8a74-03c619a49979)
 
 [fapi]: https://modrinth.com/mod/fabric-api
