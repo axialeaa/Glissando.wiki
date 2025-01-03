@@ -162,6 +162,4 @@ Both of these specifications are individually appointable for any note block ins
 }
 ```
 
-If you 
-
 [fapi]: https://modrinth.com/mod/fabric-api
