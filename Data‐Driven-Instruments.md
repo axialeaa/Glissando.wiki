@@ -1,4 +1,4 @@
-Since [1.1.0](releases/1.1.0), **Glissando** entirely removes the `instrument` block state property from the note block and replaces it with an extensive data-driven system. This article assumes you have a basic knowledge of datapack schemas and that you already have both a resource pack and data pack project.
+Since [1.1.0](releases/1.1.0), **Glissando** entirely removes the `instrument` block state property from the note block and replaces it with an extensive data-driven system. This article assumes you have a basic knowledge of data pack schemas and that you already have both a resource pack and data pack project each with `pack.mcmeta` files for their appropriate format versions. You can find out more information about data packs and resource packs [here][data-pack] and [here][resource-pack] respectively!
 
 For this example, we will be working within the file structure shown below. You don't have to make all the files yet; I'll guide you through that as we go.
 
@@ -175,4 +175,6 @@ Give yourself a pat on the back. You deserve it!
 
 ![It works!](https://github.com/user-attachments/assets/fd608134-f4d0-4d7a-8a74-03c619a49979)
 
+[data-pack]: https://minecraft.wiki/w/Tutorial:Creating_a_data_pack
+[resource-pack]: https://minecraft.wiki/w/Tutorial:Creating_a_resource_pack
 [fapi]: https://modrinth.com/mod/fabric-api
